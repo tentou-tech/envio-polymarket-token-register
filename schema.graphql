@@ -1,0 +1,33 @@
+type TokenRegistered @entity {
+  id: ID!
+  token0: BigInt!
+  token1: BigInt!
+  conditionId: String!
+  blockNumber: Int!
+  blockTimestamp: Int!
+  transactionHash: String!
+}
+
+type QuestionInitialized @entity {
+  id: ID!
+  questionID: String!
+  requestTimestamp: BigInt!
+  creator: String!
+  ancillaryData: String!
+  rewardToken: String!
+  reward: BigInt!
+  proposalBond: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+  transactionHash: String!
+}
+
+type QuestionResolved @entity {
+  id: ID!
+  questionID: String!
+  settledPrice: BigInt!
+  payouts: [BigInt!]!
+  blockNumber: Int!
+  blockTimestamp: Int!
+  transactionHash: String!
+}

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: envio-polymarket-token-register
+field_selection:
+  transaction_fields:
+    - hash
+networks:
+- id: 137
+  start_block: 77700000
+  contracts:
+  - name: CTFExchange
+    address:
+    - 0x4bFb41d5B3570DeFd03C39a9A4D8dE6Bd8B8982E
+    handler: src/CTFExchangeMapping.ts
+    events:
+    - event: TokenRegistered(uint256 indexed token0, uint256 indexed token1, bytes32 indexed conditionId)
+  - name: NegRiskCTFExchange
+    address:
+    - 0xC5d563A36AE78145C45a50134d48A1215220f80a
+    handler: src/CTFExchangeMapping.ts
+    events:
+    - event: TokenRegistered(uint256 indexed token0, uint256 indexed token1, bytes32 indexed conditionId)
+  - name: UmaCtfAdapter
+    address:
+    - 0x6A9D222616C90FcA5754cd1333cFD9b7fb6a4F74
+    - 0x157ce2d672854c848c9b79c49a8cc6cc89176a49
+    - 0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7
+    - 0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d
+    - 0x71392E133063CC0D16F40E1F9B60227404Bc03f7
+    handler: src/UmaCtfAdapterMapping.ts
+    events:
+    - event: QuestionInitialized(bytes32 indexed questionID, uint256 indexed requestTimestamp, address indexed creator, bytes ancillaryData, address rewardToken, uint256 reward, uint256 proposalBond)
+    - event: QuestionResolved(bytes32 indexed questionID, int256 indexed settledPrice, uint256[] payouts)
+
+unordered_multichain_mode: true
